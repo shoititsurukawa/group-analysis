@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import re
 import sys
+import unicodedata
 import zipfile
 from datetime import datetime
 from pathlib import Path
@@ -66,8 +67,9 @@ def chat_title(path: Path) -> str:
 
 
 def slugify(title: str) -> str:
-    """Folder name for a chat: 'Beach Trip (2024 🏖️)' -> 'beach-trip-2024'."""
-    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    """Folder name for a chat: 'Viagem à Praia (2024 🏖️)' -> 'viagem-a-praia-2024'."""
+    ascii_title = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode()
+    slug = re.sub(r"[^a-z0-9]+", "-", ascii_title.lower()).strip("-")
     return slug or "chat"
 
 
